@@ -41,3 +41,38 @@ def most_frequent_char(s: str) -> str:
     for char in s:
         freq[char] = freq.get(char, 0) + 1
     return max(freq, key=freq.get)
+
+
+def is_anagram(s1: str, s2: str) -> bool:
+    """Check if two strings are anagrams."""
+    return sorted(s1.lower().replace(" ", "")) == sorted(s2.lower().replace(" ", ""))
+
+
+def compress_string(s: str) -> str:
+    """Run-length encode a string. 'aaabbc' -> 'a3b2c1'."""
+    if not s:
+        return ""
+    result = []
+    count = 1
+    for i in range(1, len(s)):
+        if s[i] == s[i-1]:
+            count += 1
+        else:
+            result.append(f"{s[i-1]}{count}")
+            count = 1
+    result.append(f"{s[-1]}{count}")
+    compressed = "".join(result)
+    return compressed if len(compressed) < len(s) else s
+
+
+def title_case(s: str) -> str:
+    """Convert to title case, handling edge cases."""
+    minor_words = {"a", "an", "the", "in", "on", "at", "to", "for", "of", "and", "but", "or"}
+    words = s.lower().split()
+    result = []
+    for i, word in enumerate(words):
+        if i == 0 or word not in minor_words:
+            result.append(word.capitalize())
+        else:
+            result.append(word)
+    return " ".join(result)
