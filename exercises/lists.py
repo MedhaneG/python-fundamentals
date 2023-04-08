@@ -1,5 +1,6 @@
 """List manipulation exercises."""
 from typing import List
+from collections import deque
 
 
 def flatten(nested: List) -> List:
@@ -21,13 +22,20 @@ def chunk(lst: List, size: int) -> List[List]:
 
 
 def deduplicate(lst: List) -> List:
-    """Remove duplicates while preserving order."""
-    seen = set()
+    """Remove duplicates preserving order. Handles unhashable types."""
+    seen_hash = set()
+    seen_list = []
     result = []
     for item in lst:
-        if item not in seen:
-            seen.add(item)
-            result.append(item)
+        try:
+            h = hash(item)
+            if h not in seen_hash:
+                seen_hash.add(h)
+                result.append(item)
+        except TypeError:
+            if item not in seen_list:
+                seen_list.append(item)
+                result.append(item)
     return result
 
 
@@ -52,7 +60,7 @@ def find_pairs_with_sum(lst: List[int], target: int) -> List[tuple]:
 
 
 def merge_sorted(lst1: List[int], lst2: List[int]) -> List[int]:
-    """Merge two sorted lists into one sorted list."""
+    """Merge two sorted lists."""
     result = []
     i = j = 0
     while i < len(lst1) and j < len(lst2):
@@ -69,7 +77,6 @@ def merge_sorted(lst1: List[int], lst2: List[int]) -> List[int]:
 
 def sliding_window_max(lst: List[int], k: int) -> List[int]:
     """Find maximum in each sliding window of size k."""
-    from collections import deque
     if not lst or k <= 0:
         return []
     dq = deque()
