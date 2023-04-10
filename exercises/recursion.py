@@ -39,3 +39,36 @@ def power(base: float, exp: int) -> float:
         half = power(base, exp // 2)
         return half * half
     return base * power(base, exp - 1)
+
+
+def fibonacci_memo(n: int, memo: dict = None) -> int:
+    """Fibonacci with memoization."""
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n <= 1:
+        return n
+    memo[n] = fibonacci_memo(n - 1, memo) + fibonacci_memo(n - 2, memo)
+    return memo[n]
+
+
+def fibonacci_iterative(n: int) -> int:
+    """Iterative fibonacci for large n."""
+    if n <= 1:
+        return n
+    prev, curr = 0, 1
+    for _ in range(2, n + 1):
+        prev, curr = curr, prev + curr
+    return curr
+
+
+def flatten_recursive(nested) -> list:
+    """Recursively flatten any nested iterable."""
+    result = []
+    for item in nested:
+        if hasattr(item, "__iter__") and not isinstance(item, (str, bytes)):
+            result.extend(flatten_recursive(item))
+        else:
+            result.append(item)
+    return result
