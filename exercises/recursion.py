@@ -72,3 +72,24 @@ def flatten_recursive(nested) -> list:
         else:
             result.append(item)
     return result
+
+
+import sys
+
+def safe_factorial(n: int) -> int:
+    """Factorial that falls back to iterative for large n."""
+    if n < 0:
+        raise ValueError("Factorial undefined for negative numbers")
+    if n > 900:
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result
+    return factorial(n)
+
+
+def tail_recursive_sum(lst, acc=0):
+    """Tail-recursive list sum (demonstrative)."""
+    if not lst:
+        return acc
+    return tail_recursive_sum(lst[1:], acc + lst[0])
