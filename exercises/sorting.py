@@ -64,3 +64,47 @@ def quicksort(arr: List[int]) -> List[int]:
     mid = [x for x in arr if x == pivot]
     right = [x for x in arr if x > pivot]
     return quicksort(left) + mid + quicksort(right)
+
+
+def quicksort_optimized(arr: List[int]) -> List[int]:
+    """Quicksort with median-of-three pivot and insertion sort for small arrays."""
+    result = arr[:]
+    _qsort(result, 0, len(result) - 1)
+    return result
+
+
+def _qsort(arr, lo, hi):
+    if hi - lo < 10:
+        # Insertion sort for small subarrays
+        for i in range(lo + 1, hi + 1):
+            key = arr[i]
+            j = i - 1
+            while j >= lo and arr[j] > key:
+                arr[j + 1] = arr[j]
+                j -= 1
+            arr[j + 1] = key
+        return
+    # Median of three
+    mid = (lo + hi) // 2
+    if arr[lo] > arr[mid]:
+        arr[lo], arr[mid] = arr[mid], arr[lo]
+    if arr[lo] > arr[hi]:
+        arr[lo], arr[hi] = arr[hi], arr[lo]
+    if arr[mid] > arr[hi]:
+        arr[mid], arr[hi] = arr[hi], arr[mid]
+    pivot = arr[mid]
+    arr[mid], arr[hi - 1] = arr[hi - 1], arr[mid]
+    i, j = lo, hi - 1
+    while True:
+        i += 1
+        while arr[i] < pivot:
+            i += 1
+        j -= 1
+        while arr[j] > pivot:
+            j -= 1
+        if i >= j:
+            break
+        arr[i], arr[j] = arr[j], arr[i]
+    arr[i], arr[hi - 1] = arr[hi - 1], arr[i]
+    _qsort(arr, lo, i - 1)
+    _qsort(arr, i + 1, hi)
